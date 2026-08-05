@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""실습 13 — 최단 경로·위상 정렬·그리디 실행.
+"""실습 13 - 최단 경로·위상 정렬·그리디 실행.
 
 실행:
     python measure.py
@@ -19,7 +19,7 @@ def shortest_demo():
     print("| 건물 | 최단 시간 | 거친 간선 수 | 경로 |")
     print("|---|---|---|---|")
     for place in sorted(dist, key=lambda p: dist[p]):
-        route = " → ".join(path_of(prev, "정문", place)) if place != "정문" else "정문"
+        route = " -> ".join(path_of(prev, "정문", place)) if place != "정문" else "정문"
         print(f"| {place} | {dist[place]}분 | {hops[place]} | {route} |")
     print(f"\n우선순위 큐에서 꺼낸 횟수: {pops}")
 
@@ -28,12 +28,12 @@ def compare_demo():
     g = build_weighted(CAMPUS)
     dist, prev, _ = dijkstra(g, "정문")
     hops = bfs_hops(g, "정문")
-    print("\n### 간선 수만 세면 틀리는 예 — 도서관 가는 길\n")
+    print("\n### 간선 수만 세면 틀리는 예 - 도서관 가는 길\n")
     print("| 경로 | 간선 수 | 걸리는 시간 |")
     print("|---|---|---|")
-    print("| 정문 → 도서관 | 1개 | 5분 |")
-    print("| 정문 → 학생회관 → 도서관 | 2개 | 4분 |")
-    print(f"\n다익스트라가 고른 길: {' → '.join(path_of(prev, '정문', '도서관'))}"
+    print("| 정문 -> 도서관 | 1개 | 5분 |")
+    print("| 정문 -> 학생회관 -> 도서관 | 2개 | 4분 |")
+    print(f"\n다익스트라가 고른 길: {' -> '.join(path_of(prev, '정문', '도서관'))}"
           f" ({dist['도서관']}분)")
     print(f"너비 우선 탐색이 세는 값: {hops['도서관']}개 간선")
     print("\n간선 수로는 직접 가는 길이 짧지만 시간으로는 돌아가는 길이 짧습니다.")

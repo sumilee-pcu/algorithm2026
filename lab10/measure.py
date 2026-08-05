@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""실습 10 — 탐색 방법 비교 실험.
+"""실습 10 - 탐색 방법 비교 실험.
 
 선형 탐색·이진 탐색·해시(집합) 탐색을 같은 자료로 비교한다.
 비교 횟수는 기계와 무관하므로 먼저 세고, 시간은 그다음에 잰다.
@@ -96,7 +96,7 @@ def time_table(n, trials=2000):
     for name, t in [("선형 탐색", t_lin), ("이진 탐색", t_bin),
                     ("집합 확인", t_set), ("딕셔너리 조회", t_dict)]:
         print(f"| {name} | {t:.4f}초 | {t_lin / t:,.0f}배 빠름 |"
-              if t > 0 else f"| {name} | {t:.4f}초 | — |")
+              if t > 0 else f"| {name} | {t:.4f}초 | - |")
 
 
 def build_cost(n):

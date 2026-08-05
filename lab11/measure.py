@@ -1,18 +1,21 @@
 # -*- coding: utf-8 -*-
-"""실습 11 — 분할정복 정렬 측정.
+"""실습 11 - 분할정복 정렬 측정.
 
 9장의 O(n의 제곱) 정렬과 나란히 놓고 잰다.
 
 실행:
     python measure.py
 """
+import os
 import random
 import sys
 import time
 
 from divide import Counter, merge_sort, power, power_simple, quick_sort
 
-sys.path.insert(0, r"U:/2026/전자책출간관련/11_알고리즘과코딩설계/40_교안/실습/lab09")
+# lab09의 삽입 정렬을 가져다 비교한다. 저장소 안에서 상대경로로 찾는다.
+sys.path.insert(0, os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lab09"))
 from sorts import insertion_sort
 
 

@@ -24,7 +24,9 @@ def fib_naive(n, c=None):
 def fib_memo(n, memo=None, c=None):
     """메모이제이션. 한 번 구한 값을 기억해 둔다."""
     if memo is None:
-        memo, c = {}, Counter()
+        memo = {}
+    if c is None:
+        c = Counter()
     c.calls += 1
     if n <= 1:
         return n, c

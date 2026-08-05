@@ -5,7 +5,7 @@ from collections import deque
 
 
 def make_matrix(n, edges):
-    """인접 행렬. n×n 표를 만들고 이어진 곳에 1을 넣는다."""
+    """인접 행렬. nxn 표를 만들고 이어진 곳에 1을 넣는다."""
     m = [[0] * n for _ in range(n)]
     for u, v in edges:
         m[u][v] = 1
@@ -71,7 +71,7 @@ def dfs_stack(graph, start):
     return order
 
 
-# 10×10 뱀 모양 미로. S에서 E까지 길이 하나뿐이라 최단 거리가 분명하다.
+# 10x10 뱀 모양 미로. S에서 E까지 길이 하나뿐이라 최단 거리가 분명하다.
 MAZE = [
     "S........#",
     "########.#",

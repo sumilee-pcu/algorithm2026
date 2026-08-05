@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""실습 8 — 실행 시간과 증가율 측정.
+"""실습 8 - 실행 시간과 증가율 측정.
 
 원고에 실을 표와 그림을 이 스크립트가 함께 만든다.
 예상값을 적지 않고 실행 결과만 옮긴다.
@@ -114,43 +114,3 @@ if __name__ == "__main__":
     print_sort_table(sort_rows)
     print_search_table(measure_search(SEARCH_SIZES))
     print_space_table(SPACE_SIZES)
-
-    if "--fig" in sys.argv:
-        import os
-        sys.path.insert(0, r"U:/2026/전자책출간관련/11_알고리즘과코딩설계/90_자산/figs_src")
-        from umllib import RED, GREEN, INK, F_BODY, F_SUB
-        import figlib
-        import matplotlib.pyplot as plt
-        from matplotlib.ticker import FixedLocator, FuncFormatter
-
-        OUT = r"U:/2026/전자책출간관련/11_알고리즘과코딩설계/90_자산/figs"
-        os.makedirs(OUT, exist_ok=True)
-        ns = [r[0] for r in sort_rows]
-
-        for tag, logscale, title in [
-            ("fig8_3_time.png", False, "그림 8-3  자료 개수에 따른 실행 시간"),
-            ("fig8_4_time_log.png", True, "그림 8-4  로그 눈금으로 본 증가율"),
-        ]:
-            fig, ax = plt.subplots(figsize=(7.4, 3.4), dpi=300)
-            ax.plot(ns, [r[1] for r in sort_rows], marker="o", color=RED,
-                    lw=2.2, label="버블 정렬")
-            ax.plot(ns, [r[2] for r in sort_rows], marker="s", color=GREEN,
-                    lw=2.2, label="파이썬 내장 정렬")
-            if logscale:
-                ax.set_xscale("log"); ax.set_yscale("log")
-                ax.xaxis.set_minor_locator(FixedLocator([]))
-                ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: "%g" % v))
-            ax.xaxis.set_major_locator(FixedLocator(ns))
-            ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{int(v):,}"))
-            ax.set_xlabel("자료 개수 n", fontsize=F_BODY, color=INK)
-            ax.set_ylabel("실행 시간, 초", fontsize=F_BODY, color=INK)
-            # 제목은 그림에 넣지 않는다. 본문에 9pt 캡션으로 들어간다.
-            ax.set_title("")
-            ax.grid(alpha=0.25, linestyle=":", which="both")
-            ax.legend(fontsize=F_SUB, frameon=False)
-            for s in ("top", "right"):
-                ax.spines[s].set_visible(False)
-            fig.tight_layout()
-            fig.savefig(os.path.join(OUT, tag), facecolor="white", dpi=300)
-            plt.close(fig)
-            print(tag, "saved")
