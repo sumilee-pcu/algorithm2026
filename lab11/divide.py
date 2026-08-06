@@ -62,10 +62,12 @@ def quick_sort(a, c=None):
         pivot = a[len(a) // 2]
         small, same, big = [], [], []
         for x in a:
-            c.comps += 1
+            c.comps += 1            # x < pivot 비교
             if x < pivot:
                 small.append(x)
-            elif x > pivot:
+                continue
+            c.comps += 1            # x > pivot 비교
+            if x > pivot:
                 big.append(x)
             else:
                 same.append(x)
